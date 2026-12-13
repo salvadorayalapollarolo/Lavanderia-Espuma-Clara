@@ -71,7 +71,11 @@ public abstract class Pedido {
     }
 
     public void setObservaciones(String observaciones) {
-        this.observaciones = (observaciones == null) ? "" : observaciones.trim();
+        String valor = (observaciones == null) ? "" : observaciones.trim();
+        if (valor.length() > 200) {
+            throw new IllegalArgumentException("Las observaciones no pueden superar los 200 caracteres.");
+        }
+        this.observaciones = valor;
     }
 
     public String getModalidad() {
