@@ -14,118 +14,144 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="cl.duoc.espumaclara.controller.PedidoFormController"
-      spacing="10" stylesheets="@espumaclara.css">
-    <padding>
-        <Insets top="16" right="16" bottom="16" left="16"/>
-    </padding>
 
-    <fx:define>
-        <ToggleGroup fx:id="grupoCliente"/>
-    </fx:define>
-
-    <HBox spacing="16">
-        <VBox spacing="10" prefWidth="320">
-            <Label text="Datos del pedido" styleClass="seccion"/>
-            <GridPane hgap="10" vgap="8">
-                <columnConstraints>
-                    <ColumnConstraints minWidth="96"/>
-                    <ColumnConstraints hgrow="ALWAYS"/>
-                </columnConstraints>
-                <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
-                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-                <Label text="Código" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtCodigo" promptText="L000145-K"
-                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-                <Label text="Fecha" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                <DatePicker fx:id="dpFecha" maxWidth="Infinity"
-                            GridPane.rowIndex="2" GridPane.columnIndex="1"/>
-                <Label text="Entrega" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-                <ComboBox fx:id="cbModalidad" maxWidth="Infinity"
-                          GridPane.rowIndex="3" GridPane.columnIndex="1"/>
-                <Label text="Estado" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-                <ComboBox fx:id="cbEstado" maxWidth="Infinity"
-                          GridPane.rowIndex="4" GridPane.columnIndex="1"/>
-                <Label text="Observaciones" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-                <TextArea fx:id="txtObservaciones" prefRowCount="2" wrapText="true"
-                          GridPane.rowIndex="5" GridPane.columnIndex="1"/>
-            </GridPane>
-
-            <Separator/>
-            <Label text="Cliente" styleClass="seccion"/>
-            <RadioButton fx:id="rbExistente" text="Cliente registrado" toggleGroup="$grupoCliente"
-                         selected="true"/>
-            <ComboBox fx:id="cbCliente" promptText="Seleccione" maxWidth="Infinity"/>
-            <RadioButton fx:id="rbNuevo" text="Nuevo cliente" toggleGroup="$grupoCliente"/>
-            <GridPane hgap="10" vgap="8">
-                <columnConstraints>
-                    <ColumnConstraints minWidth="96"/>
-                    <ColumnConstraints hgrow="ALWAYS"/>
-                </columnConstraints>
-                <Label text="RUT" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtRut" promptText="12345678-9"
-                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-                <Label text="Nombre" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtNombre" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-                <Label text="Dirección" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtDireccion" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
-            </GridPane>
-        </VBox>
-
-        <VBox spacing="10" prefWidth="260">
-            <Label text="Datos ropa por kilo" styleClass="seccion"/>
-            <GridPane hgap="10" vgap="8">
-                <columnConstraints>
-                    <ColumnConstraints minWidth="96"/>
-                    <ColumnConstraints hgrow="ALWAYS"/>
-                </columnConstraints>
-                <Label text="Kilos" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtKilos" promptText="1 a 50" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-            </GridPane>
-            <CheckBox fx:id="chkPlanchado" text="Incluye planchado"/>
-
-            <Separator/>
-            <Label text="Datos prenda delicada" styleClass="seccion"/>
-            <GridPane hgap="10" vgap="8">
-                <columnConstraints>
-                    <ColumnConstraints minWidth="96"/>
-                    <ColumnConstraints hgrow="ALWAYS"/>
-                </columnConstraints>
-                <Label text="Prendas" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtCantidad" promptText="1 a 20" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-                <Label text="Tela" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                <ComboBox fx:id="cbTela" promptText="Seleccione" maxWidth="Infinity"
-                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-            </GridPane>
-
-            <Separator/>
-            <Label text="Datos ropa de cama" styleClass="seccion"/>
-            <GridPane hgap="10" vgap="8">
-                <columnConstraints>
-                    <ColumnConstraints minWidth="96"/>
-                    <ColumnConstraints hgrow="ALWAYS"/>
-                </columnConstraints>
-                <Label text="Piezas" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtPiezas" promptText="1 a 10" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-                <Label text="Tamaño" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                <ComboBox fx:id="cbTamano" promptText="Seleccione" maxWidth="Infinity"
-                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-            </GridPane>
-
-            <Separator/>
-            <Label fx:id="lblInstrucciones" wrapText="true"/>
-        </VBox>
-    </HBox>
-
-    <Separator/>
-    <HBox spacing="8">
-        <Button fx:id="btnGuardar" text="Guardar" defaultButton="true" prefWidth="130" onAction="#onGuardar"/>
-        <Button fx:id="btnCancelar" text="Cancelar" onAction="#onCancelar"/>
-    </HBox>
-
-    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true" styleClass="mensaje"/>
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" spacing="10.0" stylesheets="@espumaclara.css" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.espumaclara.controller.PedidoFormController">
+   <padding>
+      <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+   </padding>
+   <children>
+      <HBox spacing="16.0">
+         <children>
+            <VBox prefWidth="320.0" spacing="10.0">
+               <children>
+                  <Label styleClass="seccion" text="Datos del pedido" />
+                  <GridPane hgap="10.0" vgap="8.0">
+                    <columnConstraints>
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="96.0" />
+                      <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <rowConstraints>
+                      <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                     <children>
+                        <Label text="Tipo" />
+                        <Label text="Código" GridPane.rowIndex="1" />
+                        <Label text="Fecha" GridPane.rowIndex="2" />
+                        <Label text="Entrega" GridPane.rowIndex="3" />
+                        <Label text="Estado" GridPane.rowIndex="4" />
+                        <Label text="Observaciones" GridPane.rowIndex="5" />
+                        <TextArea fx:id="txtObservaciones" prefRowCount="2" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                        <ComboBox fx:id="cbEstado" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        <ComboBox fx:id="cbModalidad" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <DatePicker fx:id="dpFecha" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <TextField fx:id="txtCodigo" promptText="L000145-K" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="cbTipo" maxWidth="1.7976931348623157E308" promptText="Seleccione" GridPane.columnIndex="1" />
+                     </children>
+                  </GridPane>
+                  <Separator prefWidth="200.0" />
+                  <Label styleClass="seccion" text="Cliente" />
+                  <RadioButton fx:id="rbExistente" mnemonicParsing="false" selected="true" text="Cliente registrado">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="grupoCliente" />
+                     </toggleGroup>
+                  </RadioButton>
+                  <ComboBox fx:id="cbCliente" maxWidth="1.7976931348623157E308" promptText="Seleccione" />
+                  <RadioButton fx:id="rbNuevo" mnemonicParsing="false" text="Nuevo cliente" toggleGroup="$grupoCliente" />
+                  <GridPane hgap="10.0" vgap="8.0">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="96.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                     <children>
+                        <Label text="RUT" />
+                        <Label text="Nombre" GridPane.rowIndex="1" />
+                        <Label text="Dirección" GridPane.rowIndex="2" />
+                        <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtRut" promptText="12345678-9" GridPane.columnIndex="1" />
+                        <TextField fx:id="txtDireccion" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                     </children>
+                  </GridPane>
+               </children>
+            </VBox>
+            <VBox prefWidth="260.0" spacing="10.0">
+               <children>
+                  <Label styleClass="seccion" text="Datos ropa por kilo" />
+                  <GridPane hgap="10.0" vgap="8.0">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="96.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                     <children>
+                        <Label text="Kilos" />
+                        <TextField fx:id="txtKilos" promptText="1 a 50" GridPane.columnIndex="1" />
+                     </children>
+                  </GridPane>
+                  <CheckBox fx:id="chkPlanchado" mnemonicParsing="false" text="Incluye planchado" />
+                  <Separator prefWidth="200.0" />
+                  <Label styleClass="seccion" text="Datos prenda delicada" />
+                  <GridPane hgap="10.0" vgap="8.0">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="96.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                     <children>
+                        <Label text="Prendas" />
+                        <Label text="Tela" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtCantidad" promptText="1 a 20" GridPane.columnIndex="1" />
+                        <ComboBox fx:id="cbTela" maxWidth="1.7976931348623157E308" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                     </children>
+                  </GridPane>
+                  <Separator prefWidth="200.0" />
+                  <Label styleClass="seccion" text="Datos ropa de cama" />
+                  <GridPane hgap="10.0" vgap="8.0">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="96.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                     <children>
+                        <Label text="Piezas" />
+                        <Label text="Tamaño" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtPiezas" promptText="1 a 10" GridPane.columnIndex="1" />
+                        <ComboBox fx:id="cbTamano" maxWidth="1.7976931348623157E308" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                     </children>
+                  </GridPane>
+                  <Separator prefWidth="200.0" />
+                  <Label fx:id="lblInstrucciones" wrapText="true" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <Separator prefWidth="200.0" />
+      <HBox spacing="8.0">
+         <children>
+            <Button fx:id="btnGuardar" defaultButton="true" mnemonicParsing="false" onAction="#onGuardar" prefWidth="130.0" text="Guardar" />
+            <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#onCancelar" text="Cancelar" />
+         </children>
+      </HBox>
+      <Label fx:id="lblMensaje" maxWidth="1.7976931348623157E308" minHeight="34.0" styleClass="mensaje" wrapText="true" />
+   </children>
 </VBox>

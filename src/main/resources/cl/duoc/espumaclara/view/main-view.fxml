@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="520.0" prefWidth="860.0" spacing="12.0" stylesheets="@espumaclara.css" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.espumaclara.controller.MainController">
+   <children>
+      <Label styleClass="titulo" text="Lavandería Espuma Clara - Pedidos de lavado" />
+      <HBox alignment="CENTER_LEFT" spacing="8.0">
+         <children>
+            <Label text="Buscar" />
+            <TextField fx:id="txtBuscar" promptText="Código del pedido, RUT o nombre del cliente" HBox.hgrow="ALWAYS" />
+         </children>
+      </HBox>
+      <TableView fx:id="tabla" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+        <columns>
+          <TableColumn fx:id="colCodigo" prefWidth="100.0" text="Código" />
+          <TableColumn fx:id="colTipo" prefWidth="130.0" text="Tipo" />
+            <TableColumn fx:id="colCliente" prefWidth="280.0" text="Cliente" />
+            <TableColumn fx:id="colEstado" prefWidth="130.0" text="Estado" />
+            <TableColumn fx:id="colPrecio" prefWidth="110.0" text="Precio" />
+        </columns>
+      </TableView>
+      <HBox spacing="8.0">
+         <children>
+            <Button fx:id="btnAgregar" mnemonicParsing="false" onAction="#onAgregar" text="Agregar" />
+            <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#onEditar" text="Editar" />
+            <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#onEliminar" text="Eliminar" />
+         </children>
+      </HBox>
+      <Label fx:id="lblMensaje" maxWidth="1.7976931348623157E308" minHeight="34.0" styleClass="mensaje" wrapText="true" />
+   </children>
+   <padding>
+      <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+   </padding>
+</VBox>
